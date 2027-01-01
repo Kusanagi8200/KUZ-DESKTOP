@@ -1,51 +1,227 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T05:31:30Z
-SOURCE_COMMIT=ffab5a29a14bb26555e465c00da6386945945f49
+TIMESTAMP_UTC=2027-01-01T05:33:12Z
+SOURCE_COMMIT=9826afd91d84490b70205d85eae664db1f45b5b2
 
-STEP_ID=KUZ-DESKTOP-03A
-OPENSKY_VERSION=v0.9.22
-OPENSKY_SOURCE_COMMIT=73c2d1f154dba102e08976300aff4f259f5221ff
-SOURCE_CLONE=PASS
-PACKAGE_VERSION=0.9.22
-PACKAGE_VERSION_CHECK=PASS
+STEP_ID=KUZ-DESKTOP-03B
+SOURCE_INTEGRITY=PASS
 
-=== DEPENDENCIES ===
-@tesseract.js-data/eng=1.0.0
-electron-updater=6.8.11
-koffi=^3.5.0
-tesseract-wasm=0.11.0
-ws=^8.23.2
+=== NODE RUNTIME ===
+v20.20.2
+10.8.2
 
-=== TEST SCRIPTS ===
-audit:deps
-test
-test:chatgpt
-test:gemini
-test:gnome
-test:llama
-test:local
-test:scroll
-test:understanding
-test:voice
-test:whisper
+=== PROTOCOL ===
+220:          max_tokens: point ? 80 : 384,
+224:                response_format: {
+225:                  type: "json_schema",
+226:                  json_schema: { name: "reply", schema },
+230:          chat_template_kwargs: { enable_thinking: false },
+303:    const reason = studio ? choice.finish_reason : data.done_reason;
 
-=== SOURCE INVENTORY ===
-619af4c45a445e6b91ae8fbfdac234917d8d4356396720f1b21cfac6d3d156e0  package.json
-03e8b3e6e7755bd3aa88668336a0747435c3fa978665a4b3273e0cf878457dd9  package-lock.json
-b462b8fd6083dda7efe98852d42855a496183f14ce372e97768bb7a31959f21c  docs/linux.md
-aad2417d3be21d07600086e176235f20e5c68f38d32c823db70132c81f6dda03  docs/local.md
-88eb8e087e14b39e1b82cb139cc4ab11b267856c39bb822524fbd51f5a3a924a  app/local-vision.js
-4927f7384367881f8cd041c7339b89336d031f6bd1d9a2be2c1af784e93119c0  app/openai.js
-f4e74121abae0a42dfce9b30923af4af96b1a18eecb00c6598a4e260e9a11908  app/pointing.js
-1d852801c08a9f849301de0df21910fe086c9118c3f4ea1aa26128054648ffc2  scripts/check-local.js
+=== SECURITY CONTROL LOCATIONS ===
+app/browser/index.js
+app/codex.js
+app/controls/review.js
+app/main.js
+app/presence.js
+app/setup-window.js
+demo/desktop/render.cjs
+demo/run.cjs
+scripts/browser-smoke.js
+scripts/check-scroll-pictures.js
+scripts/check-scroll.js
+scripts/check-understanding.js
+scripts/design-screens.js
+scripts/desktop-bench-window.js
+scripts/spoken-window-apps.js
+scripts/windows-arrows.js
+scripts/windows-readback.js
+scripts/x11-capture.js
+test/browser.test.js
+test/long-approval.test.js
+test/presence.test.js
+
+=== PROCESS EXECUTION LOCATIONS ===
+app/codex.js
+app/controls/linux.js
+app/controls/windows.js
+app/gnome.js
+app/headless/capture.js
+app/headless/open.js
+app/hotkey.js
+app/i18n.js
+app/input-method.js
+app/linux.js
+app/main.js
+app/permissions.js
+app/whisper.js
+app/windows-apps.js
+app/x11-keys.js
+app/x11.js
+demo/desktop/render.cjs
+demo/run.cjs
+scripts/check-dependencies.js
+scripts/check-gnome.js
+scripts/check-languages.js
+scripts/check-linux-launch.js
+scripts/check-llama.js
+scripts/check-local.js
+scripts/check-mac-launch.js
+scripts/check-whisper.js
+scripts/native-build.js
+scripts/run-window.js
+scripts/shopping-gif.js
+scripts/smoke.js
+scripts/spoken-window.js
+scripts/start.js
+scripts/synthetic-speech.js
+scripts/windows-helper.js
+scripts/windows-readback.js
+test/certificates.test.js
+test/codex-environment.test.js
+test/codex-protocol.test.js
+test/gnome.test.js
+test/headless-capture.test.js
+test/headless-cli.test.js
+test/headless-remote.test.js
+test/keyboard-approval.test.js
+test/linux-controls.test.js
+test/linux-launch.test.js
+test/linux.test.js
+test/mac-release-startup.test.js
+test/native-build.test.js
+test/provider-environment.test.js
+test/wake.test.js
+test/whisper.test.js
+test/windows-controls.test.js
+test/windows-handover.test.js
+test/x11-keys.test.js
+
+=== NETWORK AND UPDATE LOCATIONS ===
+app/bar.js
+app/browser-commands.js
+app/commands.js
+app/connections.js
+app/connector.js
+app/deepseek.js
+app/gateway-url.js
+app/i18n.js
+app/label.js
+app/linux.js
+app/local-services.js
+app/main.js
+app/on-device.js
+app/openai.js
+app/openrouter.js
+app/overlay.js
+app/proxy.js
+app/setup.js
+app/trustedrouter.js
+app/ui.js
+app/updates.js
+app/vercel.js
+app/whisper.js
+docs/inside-opensky/explorer.js
+scripts/browser-smoke.js
+scripts/check-lockfile.js
+scripts/check-whisper.js
+scripts/demo-previews.js
+scripts/figures.js
+scripts/llama.js
+scripts/post.js
+scripts/shopping-gif.js
+scripts/smoke-browser-commands.js
+scripts/smoke-wayland.js
+scripts/smoke.js
+scripts/spoken-window.js
+scripts/whisper.js
+scripts/windows-typing-fixture.js
+test/approval.test.js
+test/bar-preview.test.js
+test/browser-commands.test.js
+test/browser.test.js
+test/certificates.test.js
+test/chat-completions.test.js
+test/chat-stream.test.js
+test/codex-protocol.test.js
+test/connection-save.test.js
+test/connections.test.js
+test/control-guard.test.js
+test/control-references.test.js
+test/conversation.test.js
+test/custom-gateway.test.js
+test/deepseek.test.js
+test/detail.test.js
+test/early-transcription.test.js
+test/headless-cli.test.js
+test/headless-runner.test.js
+test/i18n.test.js
+test/languages.test.js
+test/local-services.test.js
+test/local-vision.test.js
+test/local.test.js
+test/lockfile.test.js
+test/ollama.test.js
+test/onboarding.test.js
+test/openai.test.js
+test/provider-environment.test.js
+test/proxy.test.js
+test/save-file.test.js
+test/setup-window.test.js
+test/setup.test.js
+test/shortcuts.test.js
+test/spoken-workflow.test.js
+test/subscription.test.js
+test/trustedrouter.test.js
+test/typed-command.test.js
+test/updates.test.js
+test/vercel.test.js
+test/wake.test.js
+test/website.test.js
+test/whisper-download.test.js
+test/whisper.test.js
+test/windows-apps.test.js
+test/windows-handover.test.js
+test/windows-readback.test.js
+test/zoom.test.js
+
+=== DISPLAY CONTROL LOCATIONS ===
+app/bar-bounds.js
+app/controls/detail.js
+app/controls/review.js
+app/diagnostics.js
+app/gnome.js
+app/main.js
+app/setup-window.js
+app/share.js
+app/window-only.js
+scripts/smoke-browser-commands.js
+scripts/smoke-controls.js
+scripts/smoke.js
+scripts/spoken-window.js
+scripts/windows-arrows.js
+scripts/windows-readback.js
+scripts/x11-capture.js
+test/bar-bounds.test.js
+test/control-references.test.js
+test/detail.test.js
+test/diagnostics.test.js
+test/gnome.test.js
+test/keyboard-approval.test.js
+test/long-approval.test.js
+test/setup-voice.test.js
+test/setup-window.test.js
+test/share.test.js
+test/typed-command.test.js
+test/window-only.test.js
+test/windows-handover.test.js
 
 === RESULTAT FINAL ===
-STEP_ID=KUZ-DESKTOP-03A
+STEP_ID=KUZ-DESKTOP-03B
+STEP_STATUS=STATIC_INVENTORY_COMPLETE
 SOURCE_MODIFIED=0
 DEPENDENCIES_INSTALLED=0
 OPENSKY_INSTALLED=0
 OPENSKY_STARTED=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
-STEP_STATUS=PASS
-NEXT_ACTION=SOURCE_SECURITY_AND_PROTOCOL_AUDIT
+NEXT_ACTION=SECURITY_AND_ACTION_SCHEMA_REVIEW
