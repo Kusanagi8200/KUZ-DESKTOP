@@ -1,42 +1,38 @@
 # INSTALLATION GATES
 
-Checkpoint: **2027-01-01 / KUZ-DESKTOP-04F-D / PASS**.
+Checkpoint: **2027-01-01 / 10B / PARTIAL QUALIFICATION**
 
 ## VERIFIED ENVIRONMENT
 
-| Component | State |
-| --- | --- |
-| FHC2 inventory and active Extensa API | PASS |
-| FHC X11 desktop inventory | PASS |
-| Host resolution and strict SSH relay from the FHC administrator | PASS |
-| Loopback SSH tunnel and health probe | PASS |
-| OpenSky v0.9.22 subtree import | PASS |
-| Isolated Node.js 22.24.0 test runtime on FHC | PASS |
-| Native request protocol and synthetic image tests | PASS |
-| Specialized visual module and local guard tests | PASS |
-| Remote provider selection and actual inference probes | PASS |
+FHC: Linux Mint 21.3, Cinnamon X11, i5-11400H, 12 logical CPUs, 32 GB RAM, RTX 3050 Laptop 4 GiB. FHC2 remains the headless Extensa / Qwen4 inference node. SSH forwarding and earlier text/image inference were qualified.
 
-Development location on FHC: `/opt/KUZ-DESKTOP/development/KUZ-DESKTOP`, branch `develop`. The app subtree is `upstream/opensky`. The Node.js test runtime is isolated from the system Node.js installation.
+## DEVELOPMENT AND RUNTIME
 
-The fork baseline is on GitHub; local adaptations were not yet committed or pushed at this checkpoint.
+- Development branch: develop; application subtree: upstream/opensky; OpenSky v0.9.22.
+- Isolated Node.js 22.24.0 runtime, pinned dependency lockfile, separate Electron build and profile.
+- X11 handoff source checkpoint 03248892397996d853dd27ddc8616bc93f6660fa published at 05E-R2.
+- Firefox and voice adaptations are locally built, not yet published as source.
+- Latest voice build: 2170 tests, 2144 passed, 26 skipped, zero failures.
+- Launch as the graphical desktop user with X11 and the explicit --kuz-firefox-target application flag. Keep the Electron sandbox enabled.
+- Use the qualified native KUZ remote profile and loopback SSH forwarding. See [configuration](../config/README.md).
 
-## BUILD AND INSTALLATION - PENDING
+## LOCAL SPEECH RECOGNITION
 
-1. Preserve and publish the qualified development changes on the development branch after review.
-2. Synchronize GoGit reporting checkout with documentation updates, using fast-forward only.
-3. Prepare the separate KUZ-DESKTOP Electron identity, isolated data directory and disabled upstream auto-updates.
-4. Verify the pinned dependency lockfile, runtime compatibility, required packages and sandbox support; build in an isolated environment.
-5. Install and launch under the logged-in desktop user, not root. Do not disable the Electron sandbox.
-6. Select the verified OpenAI-compatible profile in the native connection settings (see [configuration](../config/README.md)). Enable local control sharing only with operator consent.
-7. Test a non-sensitive desktop fixture first: capture, correct display selection, explicit named controls, cancellation, stale view, allowed and rejected actions.
-8. Qualify French voice and microphone behavior, then test bounded administration workflows.
-9. Review logs, rollback procedures and release documentation before production acceptance.
+Whisper.cpp is installed separately on FHC under /opt/KUZ-DESKTOP/whisper.cpp, pinned to c331e9ca30b539cb5104150cabd654b6d6cd011c. CPU build; multilingual ggml-base.bin (147951465 bytes); six threads; French language. The locally recorded model SHA-256 is 60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe.
 
-## CONSTRAINTS
+The non-root kuz-desktop-whisper.service is enabled and was active at 09S, with HTTP 200 on 127.0.0.1:8178 and loopback-only listening. Whisper is STT, not an additional reasoning LLM. No changes to Extensa are required.
 
-- FHC2 remains headless and inference-only.
-- Temporary SSH forwarding is validated; permanent managed tunnel setup is not yet qualified.
-- No second LLM download, Extensa restart or training is required by these steps.
-- No complete Electron build, application installation or real graphical action has been validated yet.
+Read-only checks on FHC:
 
-Upstream references: [Linux](https://github.com/saadkamal/opensky/blob/73c2d1f154dba102e08976300aff4f259f5221ff/docs/linux.md) and [local inference](https://github.com/saadkamal/opensky/blob/73c2d1f154dba102e08976300aff4f259f5221ff/docs/local.md).
+```bash
+systemctl is-active kuz-desktop-whisper.service
+systemctl is-enabled kuz-desktop-whisper.service
+ss -lnt 'sport = :8178'
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8178/
+```
+
+## REMAINING INSTALLATION GATES
+
+First tab opening works by voice and text; subsequent URL navigation fails. Do not treat this development installation as a release. Complete repeated-request qualification, dedicated safety tests, managed tunnel recovery, source publication, reproducible installation and rollback. Preserve existing profiles and builds with verified backups before changes.
+
+[Roadmap](ROADMAP.md) | [Acceptance tests](../tests/README.md) | [09S evidence](https://github.com/Kusanagi8200/KUZ-DESKTOP/blob/71e87400422aab2a39151a45053c5bc9fcfd56d2/reports/terminal/latest.txt)
