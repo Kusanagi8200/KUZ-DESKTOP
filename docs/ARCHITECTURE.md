@@ -5,7 +5,7 @@
 - Linux Mint 21.3, x86_64, Cinnamon / X11.
 - Three displays, including a rotated display; monitor selection and coordinate conversion must be verified in the final graphical session.
 - Electron application, capture, accessibility/control identification, approval and input execution remain local to the logged-in desktop user.
-- Local speech transcription is the intended voice path; actual French speech and microphone setup remain unqualified.
+- Local Whisper.cpp CPU transcription (multilingual base, six threads, French) is installed as a loopback-only systemd service. First French voice action observed successful; continuous voice remains unqualified.
 
 ## FHC2 - INFERENCE SERVER
 
@@ -23,7 +23,7 @@ The selected native OpenAI-compatible connection and exact qualified model selec
 
 ## CONTROL FLOW
 
-1. Capture the selected screen on FHC.
+1. In Firefox target mode, acquire and verify the authorized Firefox executable, process identity and X11 window; capture the scoped window on FHC.
 2. Send the image and requested operation to Extensa through the SSH forward.
 3. For an explicit named button request, parse a single normalized coordinate proposal.
 4. Match the proposal against one unique local accessibility button in the current observation.
@@ -34,4 +34,4 @@ This specialized path is qualified with synthetic images and mocked controls. It
 
 ## STATE
 
-Checkpoint: 2027-01-01 / KUZ-DESKTOP-04F-D. Source adaptations were validated in the local development tree, not yet published or run in a complete Electron session.
+Checkpoint: 2027-01-01 / 10B. Electron is running on FHC. First tab creation works by text and voice, but subsequent URL navigation fails. Firefox and voice adaptations remain local; per-request routing, scope enforcement and repeated actions require further qualification.
