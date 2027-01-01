@@ -1,17 +1,175 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T08:44:38Z
-SOURCE_COMMIT=63e510cd6aeaf1a44a00cd51897032950cf3ff40
+TIMESTAMP_UTC=2027-01-01T08:46:36Z
+SOURCE_COMMIT=6aa6133fdbd25d2f288f2338ef74c842a8c976f3
 
-STEP_ID=KUZ-DESKTOP-08D-R1
-BACKUP_PATH=/root/KUZ-DESKTOP-backups/20270101T084359Z-08D
-BACKUP_INTEGRITY=PASS
-FIREFOX_MAIN_PATCH=PASS
+STEP_ID=KUZ-DESKTOP-08E
+TEST_LOG=/root/KUZ-DESKTOP-tests/20270101T084623Z-08E/tests.log
 MAIN_JS_SYNTAX=PASS
-GIT_DIFF_CHECK=PASS
+FIREFOX_MODULE_SYNTAX=PASS
+# tests 1304
+# suites 0
+# pass 1091
+# fail 191
+# cancelled 0
+# skipped 22
+# todo 0
+# duration_ms 12573.979135
+=== TEST FAILURES ===
+not ok 9 - test/certificates.test.js
+  ---
+  duration_ms: 50.05331
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/certificates.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/cjs/loader:1433
+#   throw err;
+#   ^
+# Error: Cannot find module 'ws'
+# Require stack:
+--
+not ok 10 - test/chat-completions.test.js
+  ---
+  duration_ms: 103.587414
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/chat-completions.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/cjs/loader:1433
+#   throw err;
+#   ^
+# Error: Cannot find module 'ws'
+# Require stack:
+--
+not ok 11 - test/chat-stream.test.js
+  ---
+  duration_ms: 96.433365
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/chat-stream.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: npm Codex launched from Finder can find Node outside PATH
+not ok 181 - npm Codex launched from Finder can find Node outside PATH
+  ---
+  duration_ms: 54.306897
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-command.test.js:48:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module 'ws'
+    Require stack:
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+--
+not ok 182 - a broken npm launcher on Mac cannot block another CLI or setup
+  ---
+  duration_ms: 0.766007
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-command.test.js:61:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module 'ws'
+    Require stack:
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+--
+not ok 183 - npm Codex on Linux still uses the normal Node lookup
+  ---
+  duration_ms: 0.635108
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-command.test.js:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module 'ws'
+    Require stack:
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+--
+not ok 184 - Codex starts without provider keys or the person's own Codex extras
+  ---
+  duration_ms: 56.192065
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-environment.test.js:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module 'ws'
+    Require stack:
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-environment.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+--
+not ok 185 - Codex Server ignores non-object JSON lines and handles missing error messages or null account results
+  ---
+  duration_ms: 56.930389
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-protocol.test.js:42:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module 'ws'
+    Require stack:
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-protocol.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+--
+not ok 186 - an old Codex is recognized by its own answer
+  ---
+  duration_ms: 1.711145
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-protocol.test.js:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Cannot find module 'ws'
+    Require stack:
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
+    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-protocol.test.js
+  code: 'MODULE_NOT_FOUND'
+  stack: |-
+    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+--
+not ok 187 - Opensky's own Codex is new enough for the models it suggests
+  ---
+TEST_EXIT_CODE=1
+AUTOMATED_TESTS=FAIL
+FILES_MODIFIED=0
 APPLICATION_RESTARTED=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
-COMMIT=0
-PUSH=0
-STEP_STATUS=PASS
-NEXT_ACTION=FIREFOX_INTEGRATION_TESTS
+STEP_STATUS=FAIL
+NEXT_ACTION=FIREFOX_TEST_CORRECTION
