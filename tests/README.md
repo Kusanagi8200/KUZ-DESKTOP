@@ -2,7 +2,7 @@
 
 ## CHECKPOINT - 2027-01-01 / KUZ-DESKTOP-04F-D
 
-The existing Extensa service was kept running. Tests used synthetic images, simulated native actions or read-only inference; no real desktop input was executed.
+At the historical 04F-D checkpoint, the existing Extensa service was kept running. Tests used synthetic images, simulated native actions or read-only inference; no real desktop input was executed.
 
 | Test | Result |
 | --- | --- |
@@ -26,11 +26,25 @@ Counts belong to individual runs; overlapping tests must not be added as indepen
 
 The integration tests cover invalid structure, coordinate bounds, ambiguous or absent buttons, mismatched coordinates, missing local control sharing, stale observation and rejected approval. The specialized button path was tested with mock control snapshots and simulated input, without a real click.
 
+## LATER QUALIFICATION - 10B
+
+| Test | Result |
+| --- | --- |
+| Isolated Electron build and graphical launch | PASS |
+| Firefox identity and activation (08G/08H) | PASS |
+| Voice build regression (09L) | 2144 passed, 26 skipped, 0 failed / 2170 |
+| Whisper CPU compilation, model and loopback service (09P-09S) | PASS |
+| First tab creation, text and French voice | OBSERVED PASS |
+| Second request to navigate to github.com, text and voice | FAIL |
+| Dedicated Firefox voice and repeated-request acceptance | PENDING |
+
+General regression counts do not prove the new mode is fully qualified. The 10B runtime log was empty; root cause remains open.
+
 ## PENDING ACCEPTANCE
 
-- Isolated Electron build, sandbox and non-root launch.
+- Final sandbox and reproducible non-root installation review.
 - Actual X11 capture, correct monitor geometry and scaling.
-- French speech, microphone and local transcription.
+- French speech continuity, microphone rearming and repeated URL navigation.
 - Real approval preview, denial, cancellation, stale target and bounded successful input on a disposable fixture.
 - General multi-step actions and unsupported/ambiguous scenarios.
 - Managed tunnel recovery and loss-of-inference behavior.
