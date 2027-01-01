@@ -1,16 +1,99 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T08:48:07Z
-SOURCE_COMMIT=9192e1d3c0b825cf45c0f72b8fde7f96c72f38db
+TIMESTAMP_UTC=2027-01-01T08:48:33Z
+SOURCE_COMMIT=723f05fe42d07923199f455c6c419666cd4e9c84
 
-STEP_ID=KUZ-DESKTOP-08F
-BACKUP_PATH=/root/KUZ-DESKTOP-backups/20270101T084806Z-08F
-BACKUP_INTEGRITY=PASS
-FIREFOX_MODE_ISOLATED=PASS
-FIREFOX_ACTIVATION_FLAG=--kuz-firefox-target
-MAIN_JS_SYNTAX=PASS
-GIT_DIFF_CHECK=PASS
-APPLICATION_RESTARTED=0
-SERVICE_RESTARTED=0
-TRAINING_STARTED=0
+STEP_ID=KUZ-DESKTOP-08F-R1
+=== FIREFOX ERROR MESSAGES ===
+    throw Error("Unexpected Firefox binary path");
+
+  return actual;
+--
+    throw Error("Invalid Firefox window ID");
+
+  const pid = await command(
+--
+    throw Error("Invalid Firefox PID");
+
+  const executable = await fs.readlink(
+--
+    throw Error("Unauthorized Firefox installation");
+
+  const stat = await fs.readFile(
+--
+    throw Error("Invalid process identity");
+
+  return {
+--
+    throw Error("No authorized Firefox target");
+
+  await installation();
+--
+    throw Error("Firefox window identity changed");
+
+  const windows = await discover(signal);
+--
+    throw Error("Firefox window no longer available");
+
+  return actual;
+--
+    throw Error(
+      "Firefox target unavailable or ambiguous"
+    );
+--
+    throw Error("Firefox focus verification failed");
+
+  return verify(authorized, signal);
+=== I18N TABLES ===
+1:const korean = {
+1149:const simplifiedChinese = {
+2247:const traditionalChinese = {
+3346:const translations = {
+=== I18N EXPORTS ===
+function translateDocument(doc, locale) {
+  doc.documentElement.lang = locale;
+  if (!Object.hasOwn(translations, locale)) return;
+  const nodes = doc.createTreeWalker(doc.body, 4);
+  for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
+    if (node.parentElement?.closest("script, style")) continue;
+    const key = node.data.trim().replace(/\s+/g, " ");
+    const value = translate(locale, key);
+    if (value !== key) node.data = value;
+  }
+  const attrs = ["title", "aria-label", "placeholder", "label"];
+  for (const element of doc.querySelectorAll(
+    "[title], [aria-label], [placeholder], optgroup[label]",
+  )) {
+    for (const attr of attrs) {
+      if (element.hasAttribute(attr))
+        element.setAttribute(
+          attr,
+          translate(locale, element.getAttribute(attr)),
+        );
+    }
+  }
+}
+
+let uiLanguage = "en";
+function tr(text, values) {
+  return translate(uiLanguage, text, values);
+}
+
+function setUiLanguage(locale) {
+  uiLanguage = language(locale);
+  translateDocument(document, uiLanguage);
+}
+
+if (typeof module !== "undefined")
+  module.exports = {
+    language,
+    translate,
+    translateDocument,
+    tables: {
+      ko: korean,
+      "zh-Hans": simplifiedChinese,
+      "zh-Hant": traditionalChinese,
+    },
+  };
+FILES_MODIFIED=0
 STEP_STATUS=PASS
-NEXT_ACTION=FIREFOX_I18N_CORRECTION
+NEXT_ACTION=FIREFOX_I18N_PATCH
