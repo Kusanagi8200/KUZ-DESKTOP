@@ -46,4 +46,4 @@ No deployment validated yet.
 
 ---
 
-**KUZNETWORK KUSANAGI 2027**
+##### **`THE KUZ NETWORK - KUSANAGI8200 - @2027`**
