@@ -463,6 +463,8 @@ function screenName() {
 const windowSupported =
   !waylandOnly && !compositor && !(linux && process.env.WAYLAND_DISPLAY);
 let candidate;
+let x11Candidate;
+const x11Handoff = require("./kuz-x11-handoff");
 // The Windows helper leaves on Stop and after ten quiet minutes, and knows no
 // window until it has started again. An unknown window can't be chosen, so wait.
 async function focusedWindow() {
@@ -1669,19 +1671,29 @@ async function show({ listen = true } = {}) {
   if (visibility) visibility.parked = false;
   if (!bar.isFocused()) {
     candidate = undefined;
+    x11Candidate = undefined;
     if (windowOnly.active && windowSupported && !busy) {
       const token = epoch;
       // On Windows the UI Automation token includes process start time.
       // A recycled handle alone cannot authorize a new selection, and neither
       // can a window that came to the front in the meantime.
-      const intended = await (
-        windows
-          ? foregroundWindow().then((window) => window?.token)
-          : identifyWindow()
-      ).catch(() => null);
+      const nativeX11 = linux && driver.x11 && !compositor;
+      const remembered = nativeX11
+        ? await foregroundWindow()
+            .then(target => x11Handoff.remember(target, guard.signal))
+            .catch(() => null)
+        : null;
+      const intended = nativeX11
+        ? remembered?.token
+        : await (
+            windows
+              ? foregroundWindow().then(window => window?.token)
+              : identifyWindow()
+          ).catch(() => null);
       // They may have pressed the shortcut again, and the bar is already open.
       if (bar.isDestroyed() || token !== epoch || bar.isFocused()) return;
       candidate = intended;
+      x11Candidate = remembered;
     }
     if (waylandOnly) {
       if (busy) stop();
@@ -1696,6 +1708,22 @@ async function show({ listen = true } = {}) {
   if (bar.isDestroyed()) return;
   // Hyprland gives the keyboard to a window that appears, not to one that asks.
   if (driver.hypr && bar.isVisible() && !bar.isFocused()) bar.hide();
+  if (x11Candidate && !bar.isFocused()) {
+    const saved = x11Candidate;
+    const token = epoch;
+    const current = await foregroundWindow();
+
+    if (bar.isDestroyed() || bar.isFocused() ||
+        token !== epoch || saved !== x11Candidate) return;
+
+    if (current?.id !== saved.id ||
+        current?.token !== saved.token) {
+      candidate = undefined;
+      x11Candidate = undefined;
+    } else {
+      saved.version = barFocusVersion + 1;
+    }
+  }
   bar.show();
   bar.focus();
   guard.access.warm?.();
@@ -1905,7 +1933,7 @@ function barTyped({ type }) {
   )
     holding = false;
 }
-async function release() {
+async function release(selection) {
   await share();
   if (!bar || bar.isDestroyed()) return;
   const focused = bar.isFocused();
@@ -1928,6 +1956,29 @@ async function release() {
     // it would be in the picture.
     for (let i = 0; i < 25 && !bar.isDestroyed() && bar.isFocused(); i++)
       await delay(10);
+    return;
+  }
+  if (linux && driver.x11 && !compositor && windowOnly.active) {
+    const target = selection === undefined ? x11Candidate : selection;
+
+    if (!target || target.version !== barFocusVersion)
+      throw Error(lostWindow);
+
+    if (selection === undefined &&
+        (windowOnly.pin?.id !== target.id ||
+         windowOnly.pin?.token !== target.token))
+      throw Error(lostWindow);
+
+    x11Candidate = undefined;
+    const { signal } = guard;
+
+    await x11Handoff.restore(
+      target, bar, foregroundWindow, signal
+    );
+
+    signal.throwIfAborted();
+    handedBack = performance.now();
+
     return;
   }
   if (linux) {
@@ -2195,6 +2246,7 @@ function stop(message = "", { listen = false } = {}) {
   const blocked = message && guard.blocked && guard.reason;
   windowOnly.clear();
   candidate = undefined;
+  x11Candidate = undefined;
   forgetLesson();
   setup?.stopTrial();
   numbers.clear();
@@ -4328,6 +4380,7 @@ function manageLearning(input, editor) {
 async function computerCommand(task) {
   if (reviewing()) return;
   const intended = candidate;
+  const intendedX11 = x11Candidate;
   stop();
   request = undefined;
   if (task === "check") return ui("open", "access");
@@ -4341,7 +4394,7 @@ async function computerCommand(task) {
   watchEscape();
   ui("busy", true);
   try {
-    await release();
+    await release(intendedX11 ?? null);
     await rested();
     if (token !== epoch) return;
     await windowOnly.select(intended);
