@@ -1,4 +1,5 @@
 const { conversation } = require("./conversation");
+const { proposeClick, explicitButton } = require("./kuz-click-proposal");
 const {
   LocalCommands,
   validate,
@@ -348,6 +349,53 @@ class LocalVision {
       }
       if (signal.aborted) return;
       const target = pointTarget(text, this.language, 160)?.label;
+      const kuzTarget =
+        this.here &&
+        this.model === "qwen4-35b-a3b" &&
+        explicitButton(text);
+
+      if (kuzTarget) {
+        if (!supportsReferences(this))
+          throw Error("KUZ: local control sharing must be enabled.");
+
+        this.arm();
+        this.status("Looking...");
+        await this.server();
+        signal.throwIfAborted();
+
+        const view = new View(this);
+        const shot = await view.read(() => !signal.aborted);
+        signal.throwIfAborted();
+
+        const beforeAction = this.showStop?.();
+
+        const proposal = await this.timed(
+          proposeClick(
+            this,
+            this.sized(shot.image),
+            "Locate the center of the button named " +
+              JSON.stringify(kuzTarget),
+            signal
+          )
+        );
+
+        signal.throwIfAborted();
+        const reference = await view.kuzProposal(kuzTarget, proposal);
+        const { steps } = view.resolve([reference]);
+
+        await beforeAction?.();
+        signal.throwIfAborted();
+
+        const result = await view.act(steps);
+
+        if (!signal.aborted)
+          this.done(view.unsent
+            ? "Paused. Check the screen."
+            : result || "Action sent. Check the screen.");
+
+        return;
+      }
+
       const { studio } = this;
       const dialogue =
         !target && conversation(text, this.history, this.preferences);

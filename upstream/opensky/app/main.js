@@ -68,6 +68,7 @@ const { windowsApps, openWindowsApp } = require("./windows-apps");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
 const LocalVision = require("./local-vision");
+const { isKuzRemote, kuzRemote } = require("./kuz-remote");
 const MiniCPM = require("./minicpm");
 const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
 const { DeepSeek, deepseekModels } = require("./deepseek");
@@ -638,7 +639,7 @@ const guard = new Guard({
       ? coverage(bar.getBounds(), shared())
       : null,
   multiple,
-  oneStep: () => provider() === "here",
+  oneStep: () => provider() === "here" || isKuzRemote(config),
   area: sharedArea,
   windowFrame,
   windowAt: () => driver.windowAt?.(guard.signal).catch(() => null),
@@ -3516,10 +3517,11 @@ function connect() {
   clearTimeout(idleTimer);
   if (live) return live;
   const mode = provider();
-  const key = apiKey();
+  const remote = kuzRemote(config);
+  const key = remote ? "" : apiKey();
   if (slots[mode] && mode !== "custom" && !key)
     throw Error("Check your " + serviceName(mode) + " API key.");
-  const Client = {
+  const Client = remote ? LocalVision : {
     chatgpt: Subscription,
     openai: OpenAI,
     google: Google,
@@ -3599,7 +3601,9 @@ function connect() {
     tr: trace,
     provider: mode,
     model: modelSettings(config, providerEnv)[mode],
-    ...(mode === "custom" ? { baseUrl: config.customBaseUrl } : {}),
+    ...(remote || (mode === "custom" ? {
+      baseUrl: config.customBaseUrl
+    } : {})),
     ...(mode === "here"
       ? {
           server: () => onDevice.start(),

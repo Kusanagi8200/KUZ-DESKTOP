@@ -687,6 +687,53 @@ class Guard {
       if (capture.used || capture.observation !== this.observation) stale();
       return [target(request, capture.refs).step];
     };
+    // KUZ-DESKTOP: match a visual proposal against an existing local control.
+    // The model's coordinates never become actuator coordinates.
+    run.kuzProposal = async (label, proposal) => {
+      check();
+
+      if (
+        capture.used ||
+        capture.observation !== this.observation ||
+        !capture.refs ||
+        typeof label !== "string" ||
+        !Number.isInteger(proposal?.x) ||
+        !Number.isInteger(proposal?.y) ||
+        proposal.x < 0 || proposal.x > 1000 ||
+        proposal.y < 0 || proposal.y > 1000
+      )
+        stale();
+
+      const items = await capture.observation.map;
+
+      check();
+      if (capture.used || capture.observation !== this.observation) stale();
+
+      const matches = items.filter(
+        (item) => item.role === "button" &&
+          item.name.toLowerCase() === label.toLowerCase()
+      );
+
+      if (matches.length !== 1 || !matches[0].unique)
+        throw Error("KUZ: ambiguous or missing button.");
+
+      const item = matches[0];
+
+      if (hit(items, proposal.x, proposal.y) !== item)
+        throw Error("KUZ: vision and local control disagree.");
+
+      const entry = [...capture.refs].find(([, value]) => value === item);
+
+      if (!entry) stale();
+
+      capture.kuzReview = true;
+
+      return {
+        action: "click_control",
+        ref: entry[0],
+        effect: "none"
+      };
+    };
     run.unsent = unsent;
     return run;
   }
@@ -859,7 +906,11 @@ class Guard {
     // Clicking Allow, or pressing its shortcut, is the person's doing too, but
     // it changes nothing else. A long text takes a few presses.
     let allowed;
-    if (review && (requireReview || this.asks(step, item, kind))) {
+    if (review && (
+      requireReview ||
+      capture?.kuzReview === true ||
+      this.asks(step, item, kind)
+    )) {
       const typed = this.typed;
       const words = await this.written(app, item);
       signal.throwIfAborted();

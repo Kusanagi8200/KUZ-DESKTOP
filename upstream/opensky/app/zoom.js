@@ -244,6 +244,12 @@ class View {
     return (this.left = this.#leaving = true);
   }
 
+  async kuzProposal(label, proposal) {
+    if (this.region || typeof this.#run?.kuzProposal !== "function")
+      throw Error("KUZ: local control binding unavailable.");
+    return this.#run.kuzProposal(label, proposal);
+  }
+
   forComparison(steps) {
     return this.#run?.forComparison?.(steps) ?? steps;
   }
