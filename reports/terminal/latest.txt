@@ -1,170 +1,169 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T08:46:36Z
-SOURCE_COMMIT=6aa6133fdbd25d2f288f2338ef74c842a8c976f3
+TIMESTAMP_UTC=2027-01-01T08:47:21Z
+SOURCE_COMMIT=010a61bdc39c685e1da9ae9bed4b4330e50c26da
 
-STEP_ID=KUZ-DESKTOP-08E
-TEST_LOG=/root/KUZ-DESKTOP-tests/20270101T084623Z-08E/tests.log
-MAIN_JS_SYNTAX=PASS
-FIREFOX_MODULE_SYNTAX=PASS
-# tests 1304
+STEP_ID=KUZ-DESKTOP-08E-R1
+DEPENDENCY_LOCK_ALIGNMENT=PASS
+WS_RESOLUTION=PASS
+TEST_LOG=/root/KUZ-DESKTOP-tests/20270101T084706Z-08E-R1/tests.log
+# tests 2170
 # suites 0
-# pass 1091
-# fail 191
+# pass 2132
+# fail 12
 # cancelled 0
-# skipped 22
+# skipped 26
 # todo 0
-# duration_ms 12573.979135
-=== TEST FAILURES ===
-not ok 9 - test/certificates.test.js
+# duration_ms 13446.94294
+not ok 754 - an error somebody can read as written is translated
   ---
-  duration_ms: 50.05331
+  duration_ms: 439.767082
   type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/certificates.test.js:1:1'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/i18n.test.js:205:1'
   failureType: 'testCodeFailure'
-  exitCode: 1
-  signal: ~
-  error: 'test failed'
+  error: |-
+    translate these, or list them above
+    + actual - expected
+
+    + [
+    +   'ko kuz-firefox-target.js: Unexpected Firefox binary path',
+    +   'zh-Hans kuz-firefox-target.js: Unexpected Firefox binary path',
+    +   'zh-Hant kuz-firefox-target.js: Unexpected Firefox binary path',
+    +   'ko kuz-firefox-target.js: Invalid Firefox window ID',
+    +   'zh-Hans kuz-firefox-target.js: Invalid Firefox window ID',
+--
+not ok 846 - X11 checks the original window after waiting for a spare key
+  ---
+  duration_ms: 2.696882
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/keyboard-approval.test.js:1162:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /target changed/. Input:
+
+    'Error: Focus the window, open the bar with your shortcut and type “use this window”.'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'Focus the window, open the bar with your shortcut and type “use this window”.'
+--
+not ok 860 - X11 works on the screen with the window, or the pointer on an empty desktop
+  ---
+  duration_ms: 0.99808
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/keyboard-approval.test.js:1386:1'
+  failureType: 'testCodeFailure'
+  error: 'Focus the window, open the bar with your shortcut and type “use this window”.'
   code: 'ERR_TEST_FAILURE'
-  ...
-# node:internal/modules/cjs/loader:1433
-#   throw err;
-#   ^
-# Error: Cannot find module 'ws'
-# Require stack:
+  stack: |-
+    requireWindow (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/window-only.js:8:18)
+    WindowOnly.display (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/window-only.js:91:5)
+    shared (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/main.js:544:44)
+    Object.shared (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/main.js:4976:23)
+    TestContext.<anonymous> (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/keyboard-approval.test.js:1411:23)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
 --
-not ok 10 - test/chat-completions.test.js
+not ok 873 - Mac and X11 follow the foreground window on a display to the left
   ---
-  duration_ms: 103.587414
+  duration_ms: 2.055065
   type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/chat-completions.test.js:1:1'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/keyboard-approval.test.js:1729:1'
   failureType: 'testCodeFailure'
-  exitCode: 1
-  signal: ~
-  error: 'test failed'
+  error: 'Focus the window, open the bar with your shortcut and type “use this window”.'
   code: 'ERR_TEST_FAILURE'
-  ...
-# node:internal/modules/cjs/loader:1433
-#   throw err;
-#   ^
-# Error: Cannot find module 'ws'
-# Require stack:
+  stack: |-
+    requireWindow (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/window-only.js:8:18)
+    WindowOnly.display (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/window-only.js:91:5)
+    shared (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/main.js:544:44)
+    Object.shared (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/main.js:4976:23)
+    TestContext.<anonymous> (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/keyboard-approval.test.js:1743:23)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
 --
-not ok 11 - test/chat-stream.test.js
+not ok 875 - Stop during a slow X11 lookup discards its screen selection
   ---
-  duration_ms: 96.433365
+  duration_ms: 0.920446
   type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/chat-stream.test.js:1:1'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/keyboard-approval.test.js:1773:1'
   failureType: 'testCodeFailure'
-  exitCode: 1
-  signal: ~
-  error: 'test failed'
+  error: 'Focus the window, open the bar with your shortcut and type “use this window”.'
   code: 'ERR_TEST_FAILURE'
-  ...
-# Subtest: npm Codex launched from Finder can find Node outside PATH
-not ok 181 - npm Codex launched from Finder can find Node outside PATH
+  stack: |-
+    requireWindow (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/window-only.js:8:18)
+    WindowOnly.display (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/window-only.js:91:5)
+    shared (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/main.js:544:44)
+    Object.shared (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/main.js:4976:23)
+    TestContext.<anonymous> (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/keyboard-approval.test.js:1785:21)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+--
+not ok 1597 - X11 setup releases the test stream on successful and failed decoding
   ---
-  duration_ms: 54.306897
+  duration_ms: 3.116949
   type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-command.test.js:48:1'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/typed-command.test.js:592:1'
+  failureType: 'testCodeFailure'
+  error: 'Stop the current task and check again.'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/main.js:1478:13
+    /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/main.js:1168:12
+    submit.permission (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/typed-command.test.js:236:31)
+    TestContext.<anonymous> (/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/typed-command.test.js:610:17)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+--
+not ok 1617 - on Linux, “show numbers” says why it can't
+  ---
+  duration_ms: 2.31594
+  type: 'test'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/typed-command.test.js:1177:1'
   failureType: 'testCodeFailure'
   error: |-
-    Cannot find module 'ws'
-    Require stack:
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
-  code: 'MODULE_NOT_FOUND'
-  stack: |-
-    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    Expected values to be strictly equal:
+
+    'note' !== 'reply'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'reply'
+  actual: 'note'
+  operator: 'strictEqual'
 --
-not ok 182 - a broken npm launcher on Mac cannot block another CLI or setup
+not ok 1737 - it's off until somebody turns it on, and never waits in private moments
   ---
-  duration_ms: 0.766007
+  duration_ms: 59.746632
   type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-command.test.js:61:1'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/wake.test.js:380:1'
   failureType: 'testCodeFailure'
   error: |-
-    Cannot find module 'ws'
-    Require stack:
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
-  code: 'MODULE_NOT_FOUND'
-  stack: |-
-    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
 --
-not ok 183 - npm Codex on Linux still uses the normal Node lookup
+not ok 1738 - “Hey Opensky” opens the bar and starts to listen, unless the computer is locked
   ---
-  duration_ms: 0.635108
+  duration_ms: 2.430541
   type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-command.test.js:72:1'
+  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/wake.test.js:400:1'
   failureType: 'testCodeFailure'
   error: |-
-    Cannot find module 'ws'
-    Require stack:
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
-  code: 'MODULE_NOT_FOUND'
-  stack: |-
-    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
-    defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
---
-not ok 184 - Codex starts without provider keys or the person's own Codex extras
-  ---
-  duration_ms: 56.192065
-  type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-environment.test.js:10:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Cannot find module 'ws'
-    Require stack:
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-environment.test.js
-  code: 'MODULE_NOT_FOUND'
-  stack: |-
-    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
---
-not ok 185 - Codex Server ignores non-object JSON lines and handles missing error messages or null account results
-  ---
-  duration_ms: 56.930389
-  type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-protocol.test.js:42:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Cannot find module 'ws'
-    Require stack:
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-protocol.test.js
-  code: 'MODULE_NOT_FOUND'
-  stack: |-
-    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
---
-not ok 186 - an old Codex is recognized by its own answer
-  ---
-  duration_ms: 1.711145
-  type: 'test'
-  location: '/opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-protocol.test.js:65:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Cannot find module 'ws'
-    Require stack:
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/proxy.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/realtime.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/app/codex.js
-    - /opt/KUZ-DESKTOP/development/KUZ-DESKTOP/upstream/opensky/test/codex-protocol.test.js
-  code: 'MODULE_NOT_FOUND'
-  stack: |-
-    Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
---
-not ok 187 - Opensky's own Codex is new enough for the models it suggests
-  ---
+    Expected values to be strictly equal:
+
+    0 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
 TEST_EXIT_CODE=1
 AUTOMATED_TESTS=FAIL
 FILES_MODIFIED=0
