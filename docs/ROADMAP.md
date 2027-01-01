@@ -1,19 +1,29 @@
 # ROADMAP
 
+Checkpoint: **2027-01-01 / 10B / PARTIAL QUALIFICATION**
+
 | Phase | Scope | State |
 | --- | --- | --- |
-| 00 | Repository and project documentation | DONE |
-| 01 | FHC2 inventory, API, vision and protocol tests | DONE |
-| 02 | FHC inventory, network and SSH forwarding | DONE |
-| 03 | Native client compatibility, dependency and upstream review | DONE FOR DEVELOPMENT |
-| 04 | Pinned subtree import and isolated development runtime | DONE |
-| 04F-A | Specialized schema comparison | PASS |
-| 04F-B-R2 | Proposal module, multi-target qualification | PASS |
-| 04F-C | Native guard integration and regression tests | PASS |
-| 04F-D | Remote provider configuration and live inference | PASS |
-| 05 | Development source checkpoint, Electron build and installation | NEXT |
-| 06 | French speech and actual session capture qualification | PENDING |
-| 07 | Safe real-desktop control and administration workflow tests | PENDING |
-| 08 | Final acceptance, installation and release documentation | PENDING |
+| 00-04F-D | Inventory, upstream import, inference and guarded proposal tests | PASS |
+| 05E-R2 | X11 handoff source publication | PASS |
+| 06 | Isolated Electron build and graphical launch | PASS |
+| 08 | Firefox identity, activation and local adaptation | PARTIAL PASS |
+| 09 | Local Whisper installation and first French voice action | PARTIAL PASS |
+| 10 | Consecutive requests and runtime tracing | IN PROGRESS |
+| 11 | Dedicated safety and end-to-end acceptance | PENDING |
+| 12 | Source publication, reproducible installer and release | PENDING |
 
-The 04F-D checkpoint is a development qualification, not a deployment. Source changes are local at that checkpoint. The latest GoGit report is the chronological source of execution evidence; the documentation records the qualified architecture, limitations and current gates.
+## CURRENT BLOCKER
+
+Opening a Firefox tab succeeds with text and voice. A subsequent request to open github.com fails in both modes. The 10A/10B review confirmed the active voice build, active Whisper service, reset of busy/waiting in finish(), and an empty runtime log. The pre-bind focus check is a suspected cause, not a confirmed diagnosis.
+
+## NEXT GATES
+
+1. Inspect IPC submission and remote client lifecycle (10C).
+2. Add sanitized stage tracing and reproduce the second-request failure.
+3. Correct the confirmed cause while retaining Firefox identity checks and input guards.
+4. Qualify consecutive text requests, URL navigation, scrolling, voice rearming and cancellation.
+5. Test denial, stale target, multiple Firefox windows, non-target windows and inference loss.
+6. Verify Extensa routing per request, publish local changes, reconcile deployment and documentation, and qualify recovery.
+
+No production release or training is authorized by this roadmap. [Latest execution report](../reports/terminal/latest.txt).
