@@ -1,227 +1,34 @@
 GOGIT_LITE=1
-TIMESTAMP_UTC=2027-01-01T05:33:12Z
-SOURCE_COMMIT=9826afd91d84490b70205d85eae664db1f45b5b2
+TIMESTAMP_UTC=2027-01-01T05:33:51Z
+SOURCE_COMMIT=91fd6a7e283e04d637167ba3b7e18ba5d0b031ca
 
-STEP_ID=KUZ-DESKTOP-03B
-SOURCE_INTEGRITY=PASS
-
-=== NODE RUNTIME ===
-v20.20.2
-10.8.2
-
-=== PROTOCOL ===
-220:          max_tokens: point ? 80 : 384,
-224:                response_format: {
-225:                  type: "json_schema",
-226:                  json_schema: { name: "reply", schema },
-230:          chat_template_kwargs: { enable_thinking: false },
-303:    const reason = studio ? choice.finish_reason : data.done_reason;
-
-=== SECURITY CONTROL LOCATIONS ===
-app/browser/index.js
-app/codex.js
-app/controls/review.js
-app/main.js
-app/presence.js
-app/setup-window.js
-demo/desktop/render.cjs
-demo/run.cjs
-scripts/browser-smoke.js
-scripts/check-scroll-pictures.js
-scripts/check-scroll.js
-scripts/check-understanding.js
-scripts/design-screens.js
-scripts/desktop-bench-window.js
-scripts/spoken-window-apps.js
-scripts/windows-arrows.js
-scripts/windows-readback.js
-scripts/x11-capture.js
-test/browser.test.js
-test/long-approval.test.js
-test/presence.test.js
-
-=== PROCESS EXECUTION LOCATIONS ===
-app/codex.js
-app/controls/linux.js
-app/controls/windows.js
-app/gnome.js
-app/headless/capture.js
-app/headless/open.js
-app/hotkey.js
-app/i18n.js
-app/input-method.js
-app/linux.js
-app/main.js
-app/permissions.js
-app/whisper.js
-app/windows-apps.js
-app/x11-keys.js
-app/x11.js
-demo/desktop/render.cjs
-demo/run.cjs
-scripts/check-dependencies.js
-scripts/check-gnome.js
-scripts/check-languages.js
-scripts/check-linux-launch.js
-scripts/check-llama.js
-scripts/check-local.js
-scripts/check-mac-launch.js
-scripts/check-whisper.js
-scripts/native-build.js
-scripts/run-window.js
-scripts/shopping-gif.js
-scripts/smoke.js
-scripts/spoken-window.js
-scripts/start.js
-scripts/synthetic-speech.js
-scripts/windows-helper.js
-scripts/windows-readback.js
-test/certificates.test.js
-test/codex-environment.test.js
-test/codex-protocol.test.js
-test/gnome.test.js
-test/headless-capture.test.js
-test/headless-cli.test.js
-test/headless-remote.test.js
-test/keyboard-approval.test.js
-test/linux-controls.test.js
-test/linux-launch.test.js
-test/linux.test.js
-test/mac-release-startup.test.js
-test/native-build.test.js
-test/provider-environment.test.js
-test/wake.test.js
-test/whisper.test.js
-test/windows-controls.test.js
-test/windows-handover.test.js
-test/x11-keys.test.js
-
-=== NETWORK AND UPDATE LOCATIONS ===
-app/bar.js
-app/browser-commands.js
-app/commands.js
-app/connections.js
-app/connector.js
-app/deepseek.js
-app/gateway-url.js
-app/i18n.js
-app/label.js
-app/linux.js
-app/local-services.js
-app/main.js
-app/on-device.js
-app/openai.js
-app/openrouter.js
-app/overlay.js
-app/proxy.js
-app/setup.js
-app/trustedrouter.js
-app/ui.js
-app/updates.js
-app/vercel.js
-app/whisper.js
-docs/inside-opensky/explorer.js
-scripts/browser-smoke.js
-scripts/check-lockfile.js
-scripts/check-whisper.js
-scripts/demo-previews.js
-scripts/figures.js
-scripts/llama.js
-scripts/post.js
-scripts/shopping-gif.js
-scripts/smoke-browser-commands.js
-scripts/smoke-wayland.js
-scripts/smoke.js
-scripts/spoken-window.js
-scripts/whisper.js
-scripts/windows-typing-fixture.js
-test/approval.test.js
-test/bar-preview.test.js
-test/browser-commands.test.js
-test/browser.test.js
-test/certificates.test.js
-test/chat-completions.test.js
-test/chat-stream.test.js
-test/codex-protocol.test.js
-test/connection-save.test.js
-test/connections.test.js
-test/control-guard.test.js
-test/control-references.test.js
-test/conversation.test.js
-test/custom-gateway.test.js
-test/deepseek.test.js
-test/detail.test.js
-test/early-transcription.test.js
-test/headless-cli.test.js
-test/headless-runner.test.js
-test/i18n.test.js
-test/languages.test.js
-test/local-services.test.js
-test/local-vision.test.js
-test/local.test.js
-test/lockfile.test.js
-test/ollama.test.js
-test/onboarding.test.js
-test/openai.test.js
-test/provider-environment.test.js
-test/proxy.test.js
-test/save-file.test.js
-test/setup-window.test.js
-test/setup.test.js
-test/shortcuts.test.js
-test/spoken-workflow.test.js
-test/subscription.test.js
-test/trustedrouter.test.js
-test/typed-command.test.js
-test/updates.test.js
-test/vercel.test.js
-test/wake.test.js
-test/website.test.js
-test/whisper-download.test.js
-test/whisper.test.js
-test/windows-apps.test.js
-test/windows-handover.test.js
-test/windows-readback.test.js
-test/zoom.test.js
-
-=== DISPLAY CONTROL LOCATIONS ===
-app/bar-bounds.js
-app/controls/detail.js
-app/controls/review.js
-app/diagnostics.js
-app/gnome.js
-app/main.js
-app/setup-window.js
-app/share.js
-app/window-only.js
-scripts/smoke-browser-commands.js
-scripts/smoke-controls.js
-scripts/smoke.js
-scripts/spoken-window.js
-scripts/windows-arrows.js
-scripts/windows-readback.js
-scripts/x11-capture.js
-test/bar-bounds.test.js
-test/control-references.test.js
-test/detail.test.js
-test/diagnostics.test.js
-test/gnome.test.js
-test/keyboard-approval.test.js
-test/long-approval.test.js
-test/setup-voice.test.js
-test/setup-window.test.js
-test/share.test.js
-test/typed-command.test.js
-test/window-only.test.js
-test/windows-handover.test.js
-
-=== RESULTAT FINAL ===
-STEP_ID=KUZ-DESKTOP-03B
-STEP_STATUS=STATIC_INVENTORY_COMPLETE
-SOURCE_MODIFIED=0
-DEPENDENCIES_INSTALLED=0
+STEP_ID=KUZ-DESKTOP-03C
+TEST=SORT_EN_ANSWER ROUND=1 STATUS=PASS LATENCY=0.341s RESULT={"kind": "answer"}
+TEST=SORT_EN_ACTION ROUND=1 STATUS=PASS LATENCY=0.232s RESULT={"kind": "do"}
+TEST=SORT_FR_ANSWER ROUND=1 STATUS=FAIL LATENCY=0.174s RESULT={"kind": "do"}
+TEST=SORT_FR_ACTION ROUND=1 STATUS=PASS LATENCY=0.182s RESULT={"kind": "do"}
+TEST=TEXT_ANSWER ROUND=1 STATUS=PASS LATENCY=0.123s RESULT={"answer": "READY"}
+TEST=ACTION_JSON ROUND=1 STATUS=PASS LATENCY=0.308s RESULT={"steps": [{"action": "click", "x": 500, "y": 250, "effect": "none"}]}
+TEST=SORT_EN_ANSWER ROUND=2 STATUS=PASS LATENCY=0.066s RESULT={"kind": "answer"}
+TEST=SORT_EN_ACTION ROUND=2 STATUS=PASS LATENCY=0.045s RESULT={"kind": "do"}
+TEST=SORT_FR_ANSWER ROUND=2 STATUS=FAIL LATENCY=0.046s RESULT={"kind": "do"}
+TEST=SORT_FR_ACTION ROUND=2 STATUS=PASS LATENCY=0.045s RESULT={"kind": "do"}
+TEST=TEXT_ANSWER ROUND=2 STATUS=PASS LATENCY=0.050s RESULT={"answer": "READY"}
+TEST=ACTION_JSON ROUND=2 STATUS=PASS LATENCY=0.126s RESULT={"steps": [{"action": "click", "x": 500, "y": 250, "effect": "none"}]}
+TEST=SORT_EN_ANSWER ROUND=3 STATUS=PASS LATENCY=0.047s RESULT={"kind": "answer"}
+TEST=SORT_EN_ACTION ROUND=3 STATUS=PASS LATENCY=0.047s RESULT={"kind": "do"}
+TEST=SORT_FR_ANSWER ROUND=3 STATUS=FAIL LATENCY=0.045s RESULT={"kind": "do"}
+TEST=SORT_FR_ACTION ROUND=3 STATUS=PASS LATENCY=0.046s RESULT={"kind": "do"}
+TEST=TEXT_ANSWER ROUND=3 STATUS=PASS LATENCY=0.046s RESULT={"answer": "READY"}
+TEST=ACTION_JSON ROUND=3 STATUS=PASS LATENCY=0.140s RESULT={"steps": [{"action": "click", "x": 500, "y": 250, "effect": "none"}]}
+TESTS_TOTAL=18
+TESTS_PASSED=15
+TESTS_FAILED=3
+MEAN_LATENCY_SECONDS=0.117
+REAL_GUI_ACTIONS=0
 OPENSKY_INSTALLED=0
-OPENSKY_STARTED=0
 SERVICE_RESTARTED=0
 TRAINING_STARTED=0
-NEXT_ACTION=SECURITY_AND_ACTION_SCHEMA_REVIEW
+V87_STARTED=0
+STEP_STATUS=FAIL
+NEXT_ACTION=JSON_PROTOCOL_CORRECTION
