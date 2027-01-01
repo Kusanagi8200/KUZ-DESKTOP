@@ -1,6 +1,6 @@
 # KUZ-DESKTOP
 
-![LINUX](https://img.shields.io/badge/LINUX-black?style=for-the-badge) ![OPENSKY](https://img.shields.io/badge/OPENSKY-blue?style=for-the-badge) ![LOCAL_AI](https://img.shields.io/badge/LOCAL_AI-white?style=for-the-badge) ![STATUS](https://img.shields.io/badge/STATUS-QUALIFICATION-grey?style=for-the-badge)
+![LINUX](https://img.shields.io/badge/LINUX-black?style=flat-square) ![OPENSKY](https://img.shields.io/badge/OPENSKY-blue?style=flat-square) ![LOCAL_AI](https://img.shields.io/badge/LOCAL_AI-white?style=flat-square) ![STATUS](https://img.shields.io/badge/STATUS-QUALIFICATION-grey?style=flat-square)
 
 BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
 
@@ -12,8 +12,6 @@ BUILD LOCAL. KEEP CONTROL. OWN THE STACK.
 Voice-assisted Linux desktop control on FHC, with remote local-network AI inference on headless FHC2. Based on [OpenSky](https://github.com/saadkamal/opensky).
 
 </details>
-
----
 
 <details>
 <summary><h4><b><code>ARCHITECTURE</code></b></h4></summary>
@@ -30,8 +28,6 @@ flowchart LR
 
 </details>
 
----
-
 <details>
 <summary><h4><b><code>INSTALLATION AND QUALIFICATION</code></b></h4></summary>
 
@@ -40,8 +36,6 @@ flowchart LR
 No deployment validated yet.
 
 </details>
-
----
 
 <details>
 <summary><h4><b><code>SECURITY AND REPORTING</code></b></h4></summary>
@@ -52,4 +46,4 @@ No deployment validated yet.
 
 ---
 
-**KUZNETWORK KUSANAGI 2026**
+**KUZNETWORK KUSANAGI 2027**
